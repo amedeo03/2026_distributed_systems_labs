@@ -9,6 +9,6 @@ class WSMessage {
     }
 }
 
-module.exports = WSMessage;
+export { WSMessage };
 
 

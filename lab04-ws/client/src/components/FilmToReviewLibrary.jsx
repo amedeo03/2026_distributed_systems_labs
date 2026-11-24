@@ -1,7 +1,7 @@
 import React from 'react';
 import { Table, Button, Form } from 'react-bootstrap/'
 import { Link, useLocation } from 'react-router-dom';
-import Pagination from "react-js-pagination";
+import Pagination from './Pagination';
 
 function FilmToReviewTable(props) {
 
