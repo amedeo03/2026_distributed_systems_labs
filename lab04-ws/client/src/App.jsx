@@ -9,6 +9,8 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { PrivateLayout, PublicLayout, PublicToReviewLayout, ReviewLayout, AddPrivateLayout, EditPrivateLayout,  AddPublicLayout, EditPublicLayout, EditReviewLayout, IssueLayout, DefaultLayout, NotFoundLayout, LoginLayout, LoadingLayout, OnlineLayout } from './components/PageLayout';
 import { Navigation } from './components/Navigation';
 
+import WebSocket from 'ws';
+
 import MessageContext from './messageCtx';
 import API from './API';
 
@@ -19,7 +21,11 @@ const url = 'ws://localhost:5000'
 
 function App() {
 
+  socket = new WebSocket(url);
+
   const [message, setMessage] = useState('');
+  const [onlineList, setOnlineList] = useState([]);
+
   // If an error occurs, the error message will be shown in a toast.
   const handleErrors = (err) => {
     let msg = '';

@@ -1,17 +1,17 @@
-'use strict';
-
-const path = require('path');
-const http = require('http');
-const express = require('express');
-const cors = require('cors');
-const passport = require('passport');
-const session = require('express-session');
-const OpenApiValidator = require('express-openapi-validator');
-const cookieParser = require('cookie-parser');
-const fs = require('fs');
-const yaml = require('js-yaml');
-const swaggerUi = require('swagger-ui-express');
-require('./passport-config');
+import path from 'path';
+import http from 'http';
+import express from 'express';
+import cors from 'cors';
+import passport from 'passport';
+import session from 'express-session';
+import OpenApiValidator from 'express-openapi-validator';
+import cookieParser from 'cookie-parser';
+import fs from 'fs';
+import yaml from 'js-yaml';
+import swaggerUi from 'swagger-ui-express';
+import './passport-config.js';
+import { WebSocketServer } from 'ws';
+import { wsHandler } from './web-socket/wsHandler.js';
 
 const serverPort = 3001;
 const app = express();
@@ -34,7 +34,7 @@ app.use(passport.authenticate('session'));
 
 // Swagger UI setup
 const generatedOpenApiPath =
-  path.join(__dirname, 'generated/api/openapi.yaml');
+  path.join(import.meta.dirname, 'generated/api/openapi.yaml');
 
 const openApiDocument = yaml.load(
   fs.readFileSync(generatedOpenApiPath, 'utf8')
@@ -48,9 +48,9 @@ app.use(
 
 app.use(
   OpenApiValidator.middleware({
-    apiSpec: path.join(__dirname, 'generated/api/openapi.yaml'),
+    apiSpec: path.join(import.meta.dirname, 'generated/api/openapi.yaml'),
 
-    operationHandlers: path.join(__dirname, 'generated'),
+    operationHandlers: path.join(import.meta.dirname, 'generated'),
 
     validateRequests: false,
 
@@ -76,6 +76,9 @@ app.use((err, req, res, next) => {
     errors: err.errors,
   });
 });
+
+const wss = new WebSocketServer({ port: 5000 });
+wss.on('connection', wsHandler);
 
 http.createServer(app).listen(serverPort, () => {
   console.log(`Server listening on http://localhost:${serverPort}\nSwagger UI available at http://localhost:${serverPort}/docs`);
