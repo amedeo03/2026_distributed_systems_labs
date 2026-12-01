@@ -1,3 +1,1 @@
-module.exports = Object.freeze({
-    ELEMENTS_IN_PAGE: '2',
-});
+export const ELEMENTS_IN_PAGE = '2';

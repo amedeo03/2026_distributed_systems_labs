@@ -1,7 +1,6 @@
-'use strict';
-const serviceUtils = require('../utils/serviceUtils.js');
-const db = require('../components/db');
-const Film = require('../components/film');
+import * as serviceUtils from '../utils/serviceUtils.js';
+import db from '../components/db.js';
+import Film from '../components/film.js';
 
 
 /**
@@ -11,7 +10,7 @@ const Film = require('../components/film');
  * body Film Representation of the film to be created (with no id because it is assigned by the service)
  * returns Film
  **/
-exports.createFilm = function (film, owner) {
+export function createFilm(film, owner) {
   return new Promise((resolve, reject) => {
 
     const sql = 'INSERT INTO films(title, owner, private, watchDate, rating, favorite) VALUES(?,?,?,?,?,?)';
@@ -34,7 +33,7 @@ exports.createFilm = function (film, owner) {
  * pageNo Integer The id of the requested page (if absent, the first page is returned) (optional)
  * returns Films
  **/
-exports.getPrivateFilms = function (userId, pageNo) {
+export function getPrivateFilms(userId, pageNo) {
   return new Promise((resolve, reject) => {
 
     var sql = "SELECT f.id as fid, f.title, f.owner, f.private, f.watchDate, f.rating, f.favorite, c.total_rows FROM films f, (SELECT count(*) total_rows FROM films l WHERE l.private=1 AND owner = ?) c WHERE  f.private = 1 AND owner = ?"
@@ -62,7 +61,7 @@ exports.getPrivateFilms = function (userId, pageNo) {
  * - total number of public films
  * 
  **/
-exports.getPrivateFilmsTotal = function (userId) {
+export function getPrivateFilmsTotal(userId) {
     return new Promise((resolve, reject) => {
         var sqlNumOfFilms = "SELECT count(*) total FROM films f WHERE private = 1 AND owner = ? ";
         db.get(sqlNumOfFilms, [userId], (err, size) => {
@@ -83,7 +82,7 @@ exports.getPrivateFilmsTotal = function (userId) {
  * pageNo Integer The id of the requested page (if absent, the first page is returned) (optional)
  * returns Films
  **/
-exports.getPublicFilms = function (pageNo) {
+export function getPublicFilms(pageNo) {
   return new Promise((resolve, reject) => {
 
     var sql = "SELECT f.id as fid, f.title, f.owner, f.private, c.total_rows FROM films f, (SELECT count(*) total_rows FROM films l WHERE l.private=0) c WHERE  f.private = 0 "
@@ -110,7 +109,7 @@ exports.getPublicFilms = function (pageNo) {
  * - total number of public films
  * 
  **/
-exports.getPublicFilmsTotal = function () {
+export function getPublicFilmsTotal() {
     return new Promise((resolve, reject) => {
         var sqlNumOfFilms = "SELECT count(*) total FROM films f WHERE private = 0 ";
         db.get(sqlNumOfFilms, [], (err, size) => {
@@ -132,7 +131,7 @@ exports.getPublicFilmsTotal = function () {
  * pageNo Integer The id of the requested page (if absent, the first page is returned) (optional)
  * returns Films
  **/
-exports.getInvitedFilms = function (userId, pageNo) {
+export function getInvitedFilms(userId, pageNo) {
   return new Promise((resolve, reject) => {
     var sql = "SELECT f.id as fid, f.title, f.owner, f.private, f.watchDate, f.rating, f.favorite, c.total_rows FROM films f, reviews r, (SELECT count(*) total_rows FROM films f2, reviews r2 WHERE f2.private=0 AND f2.id = r2.filmId AND r2.reviewerId = ?) c WHERE  f.private = 0 AND f.id = r.filmId AND r.reviewerId = ?"
     var limits = serviceUtils.getFilmPagination(pageNo);
@@ -160,7 +159,7 @@ exports.getInvitedFilms = function (userId, pageNo) {
  * - total number of public films for which the user has received a review invitation
  * 
  **/
-exports.getInvitedFilmsTotal = function (reviewerId) {
+export function getInvitedFilmsTotal(reviewerId) {
     return new Promise((resolve, reject) => {
         var sqlNumOfFilms = "SELECT count(*) total FROM films f, reviews r WHERE  f.private = 0 AND f.id = r.filmId AND r.reviewerId = ? ";
         db.get(sqlNumOfFilms, [reviewerId], (err, size) => {
@@ -183,7 +182,7 @@ exports.getInvitedFilmsTotal = function (reviewerId) {
  * Output:
  * - no response expected for this operation
  **/
- exports.deleteSinglePublicFilm = function(filmId, owner) {
+export function deleteSinglePublicFilm(filmId, owner) {
   return new Promise((resolve, reject) => {
       const sql1 = "SELECT owner FROM films f WHERE f.id = ?";
       db.all(sql1, [filmId], (err, rows) => {
@@ -225,7 +224,7 @@ exports.getInvitedFilmsTotal = function (reviewerId) {
  * filmId Long ID of the film to retrieve
  * returns Film
  **/
-exports.getSinglePublicFilm = function (filmId) {
+export function getSinglePublicFilm(filmId) {
   return new Promise((resolve, reject) => {
     const sql = "SELECT id as fid, title, owner, private FROM films WHERE id = ?";
     db.all(sql, [filmId], (err, rows) => {
@@ -253,7 +252,7 @@ exports.getSinglePublicFilm = function (filmId) {
  * filmId Long ID of the film to update
  * no response value expected for this operation
  **/
-exports.updateSinglePublicFilm = function (film, filmId, owner) {
+export function updateSinglePublicFilm(film, filmId, owner) {
   return new Promise((resolve, reject) => {
 
     const sql1 = "SELECT owner, private FROM films f WHERE f.id = ?";
@@ -295,7 +294,7 @@ exports.updateSinglePublicFilm = function (film, filmId, owner) {
  * filmId Long ID of the film to delete
  * no response value expected for this operation
  **/
-exports.deleteSinglePrivateFilm = function (filmId, owner) {
+export function deleteSinglePrivateFilm(filmId, owner) {
   return new Promise((resolve, reject) => {
     const sql1 = "SELECT owner FROM films f WHERE f.id = ? AND f.private = 1";
     db.all(sql1, [filmId], (err, rows) => {
@@ -327,7 +326,7 @@ exports.deleteSinglePrivateFilm = function (filmId, owner) {
  * filmId Long ID of the film to retrieve
  * returns Film
  **/
-exports.getSinglePrivateFilm = function (filmId, owner) {
+export function getSinglePrivateFilm(filmId, owner) {
   return new Promise((resolve, reject) => {
     const sql1 = "SELECT id as fid, title, owner, private, watchDate, rating, favorite FROM films WHERE id = ?";
     db.all(sql1, [filmId], (err, rows) => {
@@ -357,7 +356,7 @@ exports.getSinglePrivateFilm = function (filmId, owner) {
  * filmId Long ID of the film to update
  * no response value expected for this operation
  **/
-exports.updateSinglePrivateFilm = function (film, filmId, owner) {
+export function updateSinglePrivateFilm(film, filmId, owner) {
   return new Promise((resolve, reject) => {
 
     const sql1 = "SELECT owner, private FROM films f WHERE f.id = ?";

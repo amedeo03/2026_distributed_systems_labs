@@ -1,7 +1,6 @@
-'use strict';
-const serviceUtils = require('../utils/serviceUtils.js');
-const db = require('../components/db');
-var passport = require('passport');
+import * as serviceUtils from '../utils/serviceUtils.js';
+import db from '../components/db.js';
+import passport from 'passport';
 
 /**
  * Logs a user in
@@ -10,7 +9,7 @@ var passport = require('passport');
  * body User The data of the user who wants to perform log in. The data structure must contain email and password.
  * no response value expected for this operation
  **/
-exports.authenticateUser = function(req, res, next) {
+export function authenticateUser(req, res, next) {
   return new Promise((resolve, reject) => {
       passport.authenticate('local', (err, user, info) => {
         if (err) return reject(err);
@@ -29,7 +28,7 @@ exports.authenticateUser = function(req, res, next) {
  *
  * no response value expected for this operation
  **/
-exports.logoutUser = function(res, req) {
+export function logoutUser(res, req) {
   return new Promise(function(resolve, reject) {
       const email = req.user.email;
       serviceUtils.getUserByEmail(email)
@@ -52,7 +51,7 @@ exports.logoutUser = function(res, req) {
  *
  * returns Users
  **/
-exports.getUsers = function () {
+export function getUsers() {
   return new Promise((resolve, reject) => {
     const sql = "SELECT id, name, email FROM users";
     db.all(sql, [], (err, rows) => {
@@ -79,7 +78,7 @@ exports.getUsers = function () {
  * userId Long ID of the user to get
  * returns User
  **/
-exports.getUserById = function (id) {
+export function getUserById(id) {
   return new Promise((resolve, reject) => {
     const sql = "SELECT id, name, email FROM users WHERE id = ?"
     db.all(sql, [id], (err, rows) => {
@@ -93,5 +92,5 @@ exports.getUserById = function (id) {
       }
     });
   });
-};
+}
 

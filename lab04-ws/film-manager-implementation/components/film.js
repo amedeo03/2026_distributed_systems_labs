@@ -16,5 +16,5 @@ class Film{
     }
 }
 
-module.exports = Film;
+export default Film;
 

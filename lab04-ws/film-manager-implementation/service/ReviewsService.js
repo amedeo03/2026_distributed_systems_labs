@@ -1,7 +1,6 @@
-'use strict';
-const serviceUtils = require('../utils/serviceUtils.js');
-const db = require('../components/db');
-const Review = require('../components/review');
+import * as serviceUtils from '../utils/serviceUtils.js';
+import db from '../components/db.js';
+import Review from '../components/review.js';
 
 
 /**
@@ -12,7 +11,7 @@ const Review = require('../components/review');
  * pageNo Integer ID of the requested page (if absent, the first page is returned)' (optional)
  * returns Reviews
  **/
-exports.getFilmReviews = function (pageNo, filmId) {
+export function getFilmReviews(pageNo, filmId) {
   return new Promise((resolve, reject) => {
     var sql = "SELECT r.filmId as fid, r.reviewerId as rid, completed, reviewDate, rating, review, c.total_rows FROM reviews r, (SELECT count(*) total_rows FROM reviews l WHERE l.filmId = ? ) c WHERE  r.filmId = ? ";
     var params = serviceUtils.getReviewPagination(pageNo, filmId);
@@ -37,7 +36,7 @@ exports.getFilmReviews = function (pageNo, filmId) {
 * - total number of reviews of the film with ID filmId
 * 
 **/
-exports.getFilmReviewsTotal = function (filmId) {
+export function getFilmReviewsTotal(filmId) {
   return new Promise((resolve, reject) => {
     var sqlNumOfReviews = "SELECT count(*) total FROM reviews WHERE filmId = ? ";
     db.get(sqlNumOfReviews, [filmId], (err, size) => {
@@ -59,7 +58,7 @@ exports.getFilmReviewsTotal = function (filmId) {
  * filmId Long ID of the film
  * returns List
  **/
-exports.issueFilmReview = function (invitations, owner) {
+export function issueFilmReview(invitations, owner) {
   return new Promise((resolve, reject) => {
     const sql1 = "SELECT owner, private FROM films WHERE id = ?";
     db.all(sql1, [invitations[0].filmId], (err, rows) => {
@@ -144,7 +143,7 @@ const issueSingleReview = function (sql3, filmId, reviewerId) {
  * reviewerId Long ID of the user to whom the review has been issued
  * no response value expected for this operation
  **/
-exports.deleteSingleReview = function (filmId, reviewerId, owner) {
+export function deleteSingleReview(filmId, reviewerId, owner) {
   return new Promise((resolve, reject) => {
     const sql1 = "SELECT f.owner, r.completed FROM films f, reviews r WHERE f.id = r.filmId AND f.id = ? AND r.reviewerId = ?";
     db.all(sql1, [filmId, reviewerId], (err, rows) => {
@@ -181,7 +180,7 @@ exports.deleteSingleReview = function (filmId, reviewerId, owner) {
  * reviewerId Long ID of the user to whom the review has been issued
  * returns Review
  **/
-exports.getSingleReview = function (filmId, reviewerId) {
+export function getSingleReview(filmId, reviewerId) {
   return new Promise((resolve, reject) => {
     const sql = "SELECT filmId as fid, reviewerId as rid, completed, reviewDate, rating, review FROM reviews WHERE filmId = ? AND reviewerId = ?";
     db.all(sql, [filmId, reviewerId], (err, rows) => {
@@ -208,7 +207,7 @@ exports.getSingleReview = function (filmId, reviewerId) {
  * reviewerId Long ID of the user to whom the review has been issued
  * no response value expected for this operation
  **/
-exports.updateSingleReview = function (review, filmId, reviewerId) {
+export function updateSingleReview(review, filmId, reviewerId) {
   return new Promise((resolve, reject) => {
 
     const sql1 = "SELECT * FROM reviews WHERE filmId = ? AND reviewerId = ?";

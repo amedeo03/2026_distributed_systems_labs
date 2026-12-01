@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "REST APIs for the interaction with the Film Manager service.",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "generate": "rimraf generated && openapi-generator-cli generate -i api/openapi.json -g nodejs-express-server -t openapi-templates -o generated --global-property apis,supportingFiles=openapi.yaml,apiTests=false,apiDocs=false && rimraf generated/services generated/utils generated/.openapi-generator",
     "start": "node index.js"
@@ -12,6 +13,9 @@
   ],
   "license": "Unlicense",
   "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "dependencies": {
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
@@ -26,7 +30,7 @@
     "passport-local": "^1.0.0",
     "sqlite3": "^6.0.1",
     "swagger-ui-express": "^5.0.1",
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@openapitools/openapi-generator-cli": "^2.25.2",

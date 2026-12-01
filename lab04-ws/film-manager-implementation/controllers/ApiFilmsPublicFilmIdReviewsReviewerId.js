@@ -1,10 +1,7 @@
-'use strict';
-
-var utils = require('../utils/writer.js');
-const reviewService = require('../service/ReviewsService.js');
-const link = require('./link');
-
-module.exports.deleteSingleReview = function deleteSingleReview (req, res, next) {
+import * as utils from '../utils/writer.js';
+import * as reviewService from '../service/ReviewsService.js';
+import * as link from './link.js';
+export function deleteSingleReview(req, res, next) {
 
   reviewService.deleteSingleReview(req.params.filmId, req.params.reviewerId, req.user.id)
     .then(function (response) {
@@ -24,9 +21,8 @@ module.exports.deleteSingleReview = function deleteSingleReview (req, res, next)
         utils.writeJson(res, {errors: [{ 'param': 'Server', 'msg': response }],}, 500);
       }
     });
-};
-
-module.exports.getSingleReview = function getSingleReview (req, res, next) {
+}
+export function getSingleReview(req, res, next) {
 
     reviewService.getSingleReview(req.params.filmId, req.params.reviewerId)
         .then(function(response) {
@@ -40,9 +36,8 @@ module.exports.getSingleReview = function getSingleReview (req, res, next) {
                 utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': response }], }, 500);
             }
         });
-};
-
-module.exports.updateSingleReview = function updateSingleReview (req, res, next) {
+}
+export function updateSingleReview(req, res, next) {
   
   if(req.params.reviewerId != req.user.id)
   {
@@ -71,4 +66,4 @@ module.exports.updateSingleReview = function updateSingleReview (req, res, next)
         }
     });
   }
-};
+}

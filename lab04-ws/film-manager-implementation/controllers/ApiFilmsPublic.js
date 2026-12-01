@@ -1,11 +1,8 @@
-'use strict';
-
-var utils = require('../utils/writer.js');
-const filmService = require('../service/FilmsService.js');
-const constants = require('../utils/constants.js');
-const link = require('./link');
-
-module.exports.getPublicFilms = function getPublicFilms(req, res, next) {
+import * as utils from '../utils/writer.js';
+import * as filmService from '../service/FilmsService.js';
+import * as constants from '../utils/constants.js';
+import * as link from './link.js';
+export function getPublicFilms(req, res, next) {
   var numOfFilms = 0;
   var next = 0;
 
@@ -52,4 +49,4 @@ module.exports.getPublicFilms = function getPublicFilms(req, res, next) {
     .catch(function (response) {
       utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': response }], }, 500);
     });
-};
+}

@@ -1,18 +1,17 @@
-'use strict';
-const db = require('../components/db.js');
-const Film = require('../components/film.js');
-const User = require('../components/user.js');
-const Review = require('../components/review.js');
-const bcrypt = require('bcrypt');
+import db from '../components/db.js';
+import Film from '../components/film.js';
+import User from '../components/user.js';
+import Review from '../components/review.js';
+import bcrypt from 'bcrypt';
 
 
-var constants = require('./constants.js');
+import * as constants from './constants.js';
 
 
 /**
  * Service Utility functions
  */
-exports.getFilmPagination = function (pageNo) {
+export function getFilmPagination(pageNo) {
     var pageNumber = parseInt(pageNo);
     if (isNaN(pageNumber)) pageNumber = 1;
     var size = parseInt(constants.ELEMENTS_IN_PAGE);
@@ -24,8 +23,7 @@ exports.getFilmPagination = function (pageNo) {
     limits.push(size);
     return limits;
 }
-
-exports.createFilm = function (row) {
+export function createFilm(row) {
     var privateFilm = (row.private === 1) ? true : false;
     var favoriteFilm;
     if (row.favorite == null) favoriteFilm = undefined;
@@ -36,7 +34,7 @@ exports.createFilm = function (row) {
 /**
  *  Review Utility functions
  */
-exports.getReviewPagination = function (pageNo, filmId) {
+export function getReviewPagination(pageNo, filmId) {
     var pageNumber = parseInt(pageNo);
     if (isNaN(pageNumber)) pageNumber = 1;
     var size = parseInt(constants.ELEMENTS_IN_PAGE);
@@ -50,9 +48,7 @@ exports.getReviewPagination = function (pageNo, filmId) {
     limits.push(size);
     return limits;
 }
-
-
-exports.createReview = function (row) {
+export function createReview(row) {
     var completedReview = (row.completed === 1) ? true : false;
     return new Review(row.fid, row.rid, completedReview, row.reviewDate, row.rating, row.review);
 }
@@ -60,16 +56,14 @@ exports.createReview = function (row) {
 /**
  * User Utility functions
  */
-
-exports.createUser = function (row) {
+export function createUser(row) {
     const id = row.id;
     const name = row.name;
     const email = row.email;
     const hash = row.hash;
     return new User(id, name, email, hash);
 }
-
-exports.checkPassword = function (user, password) {
+export function checkPassword(user, password) {
     let hash = bcrypt.hashSync(password, 10);
     return bcrypt.compareSync(password, user.hash);
 }
@@ -83,7 +77,7 @@ exports.checkPassword = function (user, password) {
  * - the user having the specified email
  * 
  */
-exports.getUserByEmail = function (email) {
+export function getUserByEmail(email) {
     return new Promise((resolve, reject) => {
         const sql = "SELECT * FROM users WHERE email = ?";
         db.all(sql, [email], (err, rows) => {
@@ -94,9 +88,9 @@ exports.getUserByEmail = function (email) {
                 resolve(undefined);
             }
             else {
-                const user = exports.createUser(rows[0]);
+                const user = createUser(rows[0]);
                 resolve(user);
             }
         });
     });
-};
+}

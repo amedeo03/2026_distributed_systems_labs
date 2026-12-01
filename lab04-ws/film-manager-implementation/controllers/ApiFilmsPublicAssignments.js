@@ -1,10 +1,7 @@
-'use strict';
-
-var utils = require('../utils/writer.js');
-const filmService = require('../service/FilmsService.js');
-const link = require('./link');
-
-module.exports.assignReviewBalanced = function assignReviewBalanced (req, res, next) {
+import * as utils from '../utils/writer.js';
+import * as filmService from '../service/FilmsService.js';
+import * as link from './link.js';
+export function assignReviewBalanced(req, res, next) {
   filmService.assignReviewBalanced()
     .then(function (response) {
       utils.writeJson(res, link.addToReview(response));
@@ -12,4 +9,4 @@ module.exports.assignReviewBalanced = function assignReviewBalanced (req, res, n
     .catch(function (response) {
       utils.writeJson(res, response);
     });
-};
+}

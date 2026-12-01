@@ -1,8 +1,8 @@
 // Set up local strategy to verify, search in the DB a user with a matching password, 
 // and retrieve its information by userDao.getUser (i.e., id, username, name).
-const serviceUtils = require('./utils/serviceUtils.js');
-var passport = require('passport');
-var LocalStrategy = require('passport-local');
+import * as serviceUtils from './utils/serviceUtils.js';
+import passport from 'passport';
+import { Strategy as LocalStrategy } from 'passport-local';
 /*** Passport ***/
   
 passport.serializeUser(function (user, cb) { 

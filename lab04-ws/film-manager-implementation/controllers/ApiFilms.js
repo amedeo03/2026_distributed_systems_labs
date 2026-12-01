@@ -1,12 +1,9 @@
-'use strict';
+import { validateFilm } from './validator.js';
+import * as link from './link.js';
 
-const { validateFilm } = require('./validator');
-const link = require('./link');
-
-var utils = require('../utils/writer.js');
-const filmService = require('../service/FilmsService.js');
-
-module.exports.createFilm = function createFilm(req, res, next) {
+import * as utils from '../utils/writer.js';
+import * as filmService from '../service/FilmsService.js';
+export function createFilm(req, res, next) {
   if (!validateFilm(req.body)) {
     return utils.writeJson(
       res,
@@ -24,4 +21,4 @@ module.exports.createFilm = function createFilm(req, res, next) {
     .catch(function (response) {
       utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': response }], }, 500);
     });
-};
+}

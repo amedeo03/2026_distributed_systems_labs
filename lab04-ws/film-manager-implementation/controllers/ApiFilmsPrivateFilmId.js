@@ -1,12 +1,9 @@
-'use strict';
+import { validateFilm } from './validator.js';
+import * as link from './link.js';
 
-const { validateFilm } = require('./validator');
-const link = require('./link');
-
-var utils = require('../utils/writer.js');
-const filmService = require('../service/FilmsService.js');
-
-module.exports.deleteSinglePrivateFilm = function deleteSinglePrivateFilm(req, res, next) {
+import * as utils from '../utils/writer.js';
+import * as filmService from '../service/FilmsService.js';
+export function deleteSinglePrivateFilm(req, res, next) {
   filmService.deleteSinglePrivateFilm(req.params.filmId, req.user.id)
     .then(function (response) {
       utils.writeJson(res, response, 204);
@@ -22,9 +19,8 @@ module.exports.deleteSinglePrivateFilm = function deleteSinglePrivateFilm(req, r
         utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': response }], }, 500);
       }
     });
-};
-
-module.exports.getSinglePrivateFilm = function getSinglePrivateFilm(req, res, next) {
+}
+export function getSinglePrivateFilm(req, res, next) {
   filmService.getSinglePrivateFilm(req.params.filmId, req.user.id)
     .then(function (response) {
       utils.writeJson(res, link.addToFilm(response));
@@ -40,9 +36,8 @@ module.exports.getSinglePrivateFilm = function getSinglePrivateFilm(req, res, ne
         utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': response }], }, 500);
       }
     });
-};
-
-module.exports.updateSinglePrivateFilm = function updateSinglePrivateFilm(req, res, next) {
+}
+export function updateSinglePrivateFilm(req, res, next) {
   if (!validateFilm(req.body)) {
     return utils.writeJson(
       res,
@@ -72,4 +67,4 @@ module.exports.updateSinglePrivateFilm = function updateSinglePrivateFilm(req, r
         utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': response }], }, 500);
       }
     });
-};
+}

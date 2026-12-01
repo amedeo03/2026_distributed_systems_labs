@@ -1,11 +1,8 @@
-'use strict';
-
-var utils = require('../utils/writer.js');
-const filmService = require('../service/FilmsService.js');
-const constants = require('../utils/constants.js');
-const link = require('./link');
-
-module.exports.getInvitedFilms = function getInvitedFilms(req, res, next) {
+import * as utils from '../utils/writer.js';
+import * as filmService from '../service/FilmsService.js';
+import * as constants from '../utils/constants.js';
+import * as link from './link.js';
+export function getInvitedFilms(req, res, next) {
   var numOfFilms = 0;
   var next = 0;
 
@@ -55,4 +52,4 @@ module.exports.getInvitedFilms = function getInvitedFilms(req, res, next) {
 
 
 
-};
+}

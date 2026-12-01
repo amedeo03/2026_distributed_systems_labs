@@ -1,11 +1,8 @@
-'use strict';
-
-var utils = require('../utils/writer.js');
-const reviewService = require('../service/ReviewsService.js');
-const constants = require('../utils/constants.js');
-const link = require('./link');
-
-module.exports.getFilmReviews = function getFilmReviews(req, res, next) {
+import * as utils from '../utils/writer.js';
+import * as reviewService from '../service/ReviewsService.js';
+import * as constants from '../utils/constants.js';
+import * as link from './link.js';
+export function getFilmReviews(req, res, next) {
 
   //retrieve a list of reviews
   var numOfReviews = 0;
@@ -56,11 +53,8 @@ module.exports.getFilmReviews = function getFilmReviews(req, res, next) {
       utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': response }], }, 500);
     });
 
-};
-
-
-
-module.exports.issueFilmReview = function issueFilmReview(req, res, next) {
+}
+export function issueFilmReview(req, res, next) {
   if (!Array.isArray(req.body)) {
     return utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': "The request body must be an array of review objects." }]}, 400);
   }
@@ -97,4 +91,4 @@ module.exports.issueFilmReview = function issueFilmReview(req, res, next) {
         }
       });
   }
-};
+}

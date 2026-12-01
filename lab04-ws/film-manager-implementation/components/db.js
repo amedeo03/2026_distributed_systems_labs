@@ -1,9 +1,9 @@
-'use strict';
+import sqlite3 from 'sqlite3';
+import path from 'path';
 
-const sqlite = require('sqlite3').verbose();
-const path = require('path');
+const sqlite = sqlite3.verbose();
 
-const DBSOURCE = path.join(__dirname, '../database/databaseV1.db');
+const DBSOURCE = path.join(import.meta.dirname, '../database/databaseV1.db');
 
 const db = new sqlite.Database(DBSOURCE, (err) => {
     if (err) {
@@ -19,4 +19,4 @@ const db = new sqlite.Database(DBSOURCE, (err) => {
     });
 });
 
-module.exports = db;
+export default db;

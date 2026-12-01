@@ -1,6 +1,4 @@
-'use strict';
-
-module.exports.getFilmManager = function getFilmManager() {
+export function getFilmManager() {
   return {
     films: '/api/films/',
     privateFilms: '/api/films/private/',
@@ -10,9 +8,8 @@ module.exports.getFilmManager = function getFilmManager() {
     users: '/api/users/',
     usersAuthenticator: '/api/users/authenticator'
   };
-};
-
-module.exports.addToFilm = function addToFilm(response) {
+}
+export function addToFilm(response) {
   if (response == null) {
     return response;
   }
@@ -44,9 +41,8 @@ module.exports.addToFilm = function addToFilm(response) {
   }
 
   return representation;
-};
-
-module.exports.addToUser = function addToUser(response) {
+}
+export function addToUser(response) {
   if (response == null) {
     return response;
   }
@@ -64,9 +60,8 @@ module.exports.addToUser = function addToUser(response) {
     ...response,
     self: '/api/users/' + response.id
   };
-};
-
-module.exports.addToReview = function addToReview(response) {
+}
+export function addToReview(response) {
   if (response == null) {
     return response;
   }
@@ -84,4 +79,4 @@ module.exports.addToReview = function addToReview(response) {
     ...response,
     self: '/api/films/public/' + response.filmId + '/reviews/' + response.reviewerId
   };
-};
+}

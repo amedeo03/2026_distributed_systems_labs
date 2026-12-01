@@ -3,8 +3,7 @@
  * Do not edit manually.
  */
 
-const implementation =
-  require('../../controllers/{{{classname}}}');
+import * as implementation from '../../controllers/{{{classname}}}.js';
 
 {{#operations}}
 {{#operation}}
@@ -15,7 +14,7 @@ const {{operationId}} = async (request, response, next) => {
 {{/operation}}
 {{/operations}}
 
-module.exports = {
+export {
 {{#operations}}
 {{#operation}}
   {{operationId}},

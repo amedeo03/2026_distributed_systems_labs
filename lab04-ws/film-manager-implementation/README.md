@@ -11,7 +11,7 @@ The project uses an OpenAPI specification (`api/openapi.yaml`) as the blueprint 
 
 The following software is required:
 
-- Node.js 22
+- Node.js 22.12 or newer (the project uses ES modules, and the request validator loads the generated handlers with `require()`, which supports ES modules only from Node.js 22.12)
 - npm
 - Java
 
@@ -81,7 +81,7 @@ controllers/ApiFilmsPublic.js
 which must export:
 
 ```js
-module.exports.getPublicFilms = ...
+export function getPublicFilms(req, res, next) { ... }
 ```
 
 Therefore:

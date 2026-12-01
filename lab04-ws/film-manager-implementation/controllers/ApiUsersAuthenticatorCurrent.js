@@ -1,9 +1,6 @@
-'use strict';
-
-var utils = require('../utils/writer.js');
-const userService = require('../service/UsersService.js');
-
-module.exports.logoutUser = function logoutUser (req, res, next) {
+import * as utils from '../utils/writer.js';
+import * as userService from '../service/UsersService.js';
+export function logoutUser(req, res, next) {
   userService.logoutUser(res, req)
     .then(function (response) {
         utils.writeJson(res, response, 204);
@@ -16,4 +13,4 @@ module.exports.logoutUser = function logoutUser (req, res, next) {
           utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': err }], }, 500);
       }
     });
-};
+}

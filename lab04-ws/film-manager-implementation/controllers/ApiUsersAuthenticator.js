@@ -1,10 +1,7 @@
-'use strict';
-
-var utils = require('../utils/writer.js');
-const userService = require('../service/UsersService.js');
-const link = require('./link');
-
-module.exports.authenticateUser = function authenticateUser (req, res, next) {
+import * as utils from '../utils/writer.js';
+import * as userService from '../service/UsersService.js';
+import * as link from './link.js';
+export function authenticateUser(req, res, next) {
   userService.authenticateUser(req, res, next)
     .then(function (response) {
       utils.writeJson(res, link.addToUser(response), 200);
@@ -17,4 +14,4 @@ module.exports.authenticateUser = function authenticateUser (req, res, next) {
           utils.writeJson(res, { errors: [{ 'param': 'Server', 'msg': err }], }, 500);
       }
     });
-};
+}
